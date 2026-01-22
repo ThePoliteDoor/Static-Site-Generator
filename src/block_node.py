@@ -1,6 +1,6 @@
 from enum import Enum
 
-from src.html_node import ParentNode
+from src.html_node import LeafNode, ParentNode
 from src.markdown_node import text_to_textnodes
 from src.text_node import TextNode, TextType, text_node_to_html_node
 
@@ -44,7 +44,7 @@ def block_to_block_type(block):
         return BlockType.CODE
 
     # ---- QUOTE BLOCK ----
-    if all(line.startswith("> ") for line in lines):
+    if all(line.startswith(">") for line in lines):
         return BlockType.QUOTE
 
     # ---- UNORDERED LIST ----
@@ -106,7 +106,7 @@ def markdown_to_html_node(markdown):
         # ---- QUOTE ----
         elif block_type == BlockType.QUOTE:
             text = "\n".join(line[2:] for line in block.split("\n"))
-            children.append(ParentNode("blockquote", text_to_children(text)))
+            children.append(ParentNode("blockquote", [LeafNode(None, text)]))
 
         # ---- UNORDERED LIST ----
         elif block_type == BlockType.UNORDERED_LIST:
