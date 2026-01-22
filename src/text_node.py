@@ -1,6 +1,6 @@
 from enum import Enum
 
-from src.htmlnode import LeafNode
+from src.html_node import LeafNode
 
 
 class TextType(Enum):

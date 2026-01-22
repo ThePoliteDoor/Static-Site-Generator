@@ -8,7 +8,7 @@ from src.markdown_node import (
     split_nodes_link,
     text_to_textnodes,
 )
-from src.textnode import TextNode, TextType
+from src.text_node import TextNode, TextType
 
 
 class TestSplitNodesDelimiter(unittest.TestCase):
