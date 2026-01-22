@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-python3 -m src.main "/REPO_NAME/"
+python3 -m src.main "/Static-Site-Generator/"
